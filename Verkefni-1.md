@@ -3,8 +3,7 @@
 ### Í fyrri liðinum var markmiðið að framkvæma "suicide" hlaupið nema með róbot. Hann átti að keyra 0.5m fram og svo til baka, koll af kolli þangað til að hann var kominn upp í 2.5m. 
 ### Við byrjuðum á að kóða án þess að nota loopu til að kynnast grunn hreyfingum og skoða hvernig robotinn virkar. Þegar að við fengum hugmynd um virkni hans settum við kóðann í for-loopu og fín-pússuðum. Verkefnið gekk eftir óskum og tókum við það upp á síma.
 
-### [Myndband](https://www.youtube.com/watch?v=CEriixLk70Y
-)
+### [Myndband](https://www.youtube.com/watch?v=CEriixLk70Y)
 
 ### Í seinni lið áttum við að láta róbotinn keyra eftir braut þar sem 90 gráðu beygjur komu á 50cm fresti annaðhvort til vinstri eða hægri.
 ### Við notuðum  Drivetrain.turnfor() og Drivetrain.drivefor() til að keyra og beygja. Síðan gerðum array af 0 og 1 þar sem 0 var "vinstri" og 1 "hægri". Svo var if-setning til að skoða hvort að gildi var 0 eða 1 til að ákveða beygju og tókst þetta á endanum. 
