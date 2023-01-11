@@ -5,12 +5,12 @@ Við byrjuðum á að kóða án þess að nota loopu til að kynnast grunn hrey
 
 [Myndband](https://www.youtube.com/watch?v=CEriixLk70Y)
 
-### Í seinni lið áttum við að láta róbotinn keyra eftir braut þar sem 90 gráðu beygjur komu á 50cm fresti annaðhvort til vinstri eða hægri.
-### Við notuðum  Drivetrain.turnfor() og Drivetrain.drivefor() til að keyra og beygja. Síðan gerðum array af 0 og 1 þar sem 0 var "vinstri" og 1 "hægri". Svo var if-setning til að skoða hvort að gildi var 0 eða 1 til að ákveða beygju og tókst þetta á endanum. 
+Í seinni lið áttum við að láta róbotinn keyra eftir braut þar sem 90 gráðu beygjur komu á 50cm fresti annaðhvort til vinstri eða hægri.
+Við notuðum  Drivetrain.turnfor() og Drivetrain.drivefor() til að keyra og beygja. Síðan gerðum array af 0 og 1 þar sem 0 var "vinstri" og 1 "hægri". Svo var if-setning til að skoða hvort að gildi var 0 eða 1 til að ákveða beygju og tókst þetta á endanum. 
 
 
-## Kóðar
-### Liður 1
+### Kóðar
+Liður 1
 /----------------------------------------------------------------------------/
 /*                                                                            /
 /    Module:       main.cpp                                                  /
@@ -48,7 +48,7 @@ int main() {
 
 }
 ### 
-### Liður 2
+Liður 2
 /----------------------------------------------------------------------------/
 /*                                                                            /
 /    Module:       main.cpp                                                  /
