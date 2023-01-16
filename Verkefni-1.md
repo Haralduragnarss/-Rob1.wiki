@@ -56,7 +56,7 @@ int main() {
 ### 
 ```
 
-Config
+Robo-Config.cpp
 
 ``` C++
 #include "vex.h"
@@ -88,6 +88,7 @@ void vexcodeInit( void ) {
 
 ```
 Liður 2
+Main.cpp
 ``` C++
 ###
 /----------------------------------------------------------------------------/
