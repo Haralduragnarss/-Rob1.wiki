@@ -12,7 +12,10 @@ Við notuðum  Drivetrain.turnfor() og Drivetrain.drivefor() til að keyra og be
 
 ### Kóðar
 Liður 1
+``` C++
 ###
+
+
 /----------------------------------------------------------------------------/
 /*                                                                            /
 /    Module:       main.cpp                                                  /
@@ -100,3 +103,4 @@ int main() {
   Brain.Screen.print("Completed.");
 }
 
+```
