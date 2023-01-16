@@ -56,7 +56,7 @@ int main() {
 
 ```
 
-### Robo-Config.cpp
+Robo-Config.cpp
 
 ``` C++
 #include "vex.h"
