@@ -11,8 +11,8 @@ Við notuðum  Drivetrain.turnfor() og Drivetrain.drivefor() til að keyra og be
 [Myndband](https://www.youtube.com/shorts/MdgW4uNhE_Q)
 
 ### Kóðar
-## Liður 1
-### Main.cpp
+### Liður 1
+Main.cpp
 ``` C++
 
 
@@ -87,8 +87,8 @@ void vexcodeInit( void ) {
 }
 
 ```
-## Liður 2
-### Main.cpp
+### Liður 2
+main.cpp
 ``` C++
 
 /----------------------------------------------------------------------------/
