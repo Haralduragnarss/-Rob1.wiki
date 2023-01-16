@@ -1,4 +1,4 @@
-# Verkefni 2.1
+# Verkefni 2
 Í þessu verkefni voru tveir liðir með mismunandi markmið.
 Í fyrri liðinum var markmiðið að forrita fjarstýringu þannig að báðir snúðar virka til að færa róbot fram og aftur, og snúa. Svo þurfti að setja forrita tvo takka til að lyfta, síga og opna arminn. Við létum L1 og L2 lyfta og síga og svo R1 og R2 opna og loka greipinni. Joystickin færðu róbotinn fram og aftur.
 
