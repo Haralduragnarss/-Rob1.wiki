@@ -1,1 +1,100 @@
-asd
+# Verkefni 2.1
+Í þessu verkefni voru tveir liðir með mismunandi markmið.
+Í fyrri liðinum var markmiðið að forrita fjarstýringu þannig að báðir snúðar virka til að færa róbot fram og aftur, og snúa. Svo þurfti að setja forrita tvo takka til að lyfta, síga og opna arminn. Við létum L1 og L2 lyfta og síga og svo R1 og R2 opna og loka greipinni. Joystickin færðu róbotinn fram og aftur.
+
+[Myndband](https://www.youtube.com/watch?v=CEriixLk70Y)
+
+Í seinni lið áttum við að bæta við neyðarhnappi sem myndi stoppa róbotinn ef neyðartilfelli kæmi upp á. Við létum takka á róbotinn sjálfan til að stoppa og svo einnig létum við B-takkann á fjarstýringunni slökkva á öllu. Svo prófuðum við þetta með að láta hann keyra eftir braut.
+
+[Myndband](https://www.youtube.com/shorts/MdgW4uNhE_Q)
+
+### Kóðar
+Liður 1
+###
+/----------------------------------------------------------------------------/
+/*                                                                            /
+/    Module:       main.cpp                                                  /
+/    Author:       VEX                                                       /
+/    Created:      Wed Sep 25 2019                                           /
+/    Description:  Moving Forward (mm)                                       /
+/                                                                            /
+/    This Program drives the robot forward for 150 millimeters.              /
+/                                                                            /
+/                                                                            /
+/----------------------------------------------------------------------------*/
+
+// ---- START VEXCODE CONFIGURED DEVICES ----
+// Robot Configuration:
+// [Name]               [Type]        [Port(s)]
+// Drivetrain           drivetrain    3, 7
+// ---- END VEXCODE CONFIGURED DEVICES ----
+
+#include "vex.h"
+
+using namespace vex;
+
+int main() {
+  // Initializing Robot Configuration. DO NOT REMOVE!
+  vexcodeInit();
+  int length = 500;
+  for (int i = 0; i < 5; i++) {
+    Brain.Screen.print(length);
+    Drivetrain.driveFor(forward, length, mm);
+    Drivetrain.stop();
+    Drivetrain.driveFor(reverse, length, mm);
+    length += 500;
+    Brain.Screen.clearScreen();
+  }
+
+}
+### 
+Verkefni 2.2
+###
+/----------------------------------------------------------------------------/
+/*                                                                            /
+/    Module:       main.cpp                                                  /
+/    Author:       VEX                                                       /
+/    Created:      Wed Sep 25 2019                                           /
+/    Description:  Moving Forward (mm)                                       /
+/                                                                            /
+/    This Program drives the robot forward for 150 millimeters.              /
+/                                                                            /
+/                                                                            /
+/----------------------------------------------------------------------------*/
+
+// ---- START VEXCODE CONFIGURED DEVICES ----
+// Robot Configuration:
+// [Name]               [Type]        [Port(s)]
+// Drivetrain           drivetrain    3, 7
+// ---- END VEXCODE CONFIGURED DEVICES ----
+
+#include "vex.h"
+
+using namespace vex;
+
+
+// LEFT = 0
+// RIGHT = 1
+
+int main() {
+  // Initializing Robot Configuration. DO NOT REMOVE!
+  vexcodeInit();
+  int turns[14] = {1,0,0,1,1,0,1,1,0,1,1,0,0,1};
+  int length = 500;
+  for(int i = 0; i < 15; i++) {
+    Drivetrain.driveFor(forward, length, mm);
+    Drivetrain.stop();
+    if(turns[i] == 0) {
+      Brain.Screen.print("Left");
+      Drivetrain.turnFor(right,90,degrees);
+      Drivetrain.stop();
+    } else if(turns[i] == 1) {
+      Brain.Screen.print("Right");
+      Drivetrain.turnFor(left,90,degrees);
+      Drivetrain.stop();
+    }
+  }
+  Brain.Screen.clearScreen();
+  Brain.Screen.print("Completed.");
+}
+
