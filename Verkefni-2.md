@@ -6,7 +6,7 @@
 
 Í seinni lið áttum við að bæta við neyðarhnappi sem myndi stoppa róbotinn ef neyðartilfelli kæmi upp á. Við létum takka á róbotinn sjálfan til að stoppa og svo einnig létum við B-takkann á fjarstýringunni slökkva á öllu. Svo prófuðum við þetta með að láta hann keyra eftir braut.
 
-[Myndband](https://www.youtube.com/shorts/clByYDkVF5g)
+[Myndband](https://www.youtube.com/watch?v=6IETUwKR0Fs)
 
 ### Kóðar
 Liður 1
