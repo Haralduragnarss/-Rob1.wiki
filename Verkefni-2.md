@@ -9,7 +9,7 @@
 [Myndband](https://www.youtube.com/watch?v=6IETUwKR0Fs)
 
 ### Kóðar
-###Liður 1
+### Liður 1
 ### Main cpp
 ###
 ``` C++
