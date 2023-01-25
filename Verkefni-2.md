@@ -51,7 +51,7 @@ int main() {
 }
 ```
 ###
-### Robo-Config
+Robo-Config
 ``` C++
 
 
@@ -73,7 +73,8 @@ extern motor ArmMotor;
  */
 void  vexcodeInit( void );
 ```
-Verkefni 2.2
+### Verkefni 2.2
+Main cpp
 ###
 ``` C++
 /----------------------------------------------------------------------------/
@@ -123,4 +124,24 @@ int main() {
   Brain.Screen.clearScreen();
   Brain.Screen.print("Completed.");
 }
+```
+###
+Robo-Config
+###
+``` C++
+using namespace vex;
+
+extern brain Brain;
+
+// VEXcode devices
+extern drivetrain Drivetrain;
+extern bumper BumperH;
+extern controller Controller1;
+
+/**
+ * Used to initialize code/tasks/devices added using tools in VEXcode Pro.
+ * 
+ * This should be called at the start of your int main function.
+ */
+void  vexcodeInit( void );
 ```
