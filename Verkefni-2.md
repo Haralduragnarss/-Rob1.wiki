@@ -9,8 +9,8 @@
 [Myndband](https://www.youtube.com/watch?v=6IETUwKR0Fs)
 
 ### Kóðar
-Liður 1
-Main cpp
+###Liður 1
+### Main cpp
 ###
 ``` C++
 /----------------------------------------------------------------------------/
@@ -51,7 +51,7 @@ int main() {
 }
 ```
 ###
-Robo-Config
+### Robo-Config
 ``` C++
 
 
