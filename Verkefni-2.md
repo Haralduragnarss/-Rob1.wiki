@@ -180,7 +180,7 @@ void vexcodeInit( void ) {
   task rc_auto_loop_task_Controller1(rc_auto_loop_function_Controller1);
 }
 ```
-### Verkefni 2.2
+### Liður 2
 Main cpp
 ###
 ``` C++
