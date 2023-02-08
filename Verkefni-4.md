@@ -1,6 +1,6 @@
 Markmiðið í þessu verkefni var að láta róbotinn keyra eftir línu. Til þess þurfti að nota þrjá línu-sensora. Ef að að hægri línu skynjarinn skynjaði línuna þá átti hann að rétta sig aðeins af með að beygja smá til vinstri, sama gildi með vinstri línu skynjarann. Ef að hann skynjaði ekki neina línu þá átti hann að beygja til baka, öfugt við seinustu beygju sem hann tóka til að finna línuna aftur og halda för sinni áfram.
 
-[Myndband](https://www.youtube.com/shorts/PdG6RYbMziQ)
+[Myndband](https://www.youtube.com/shorts/2U0COaPhdLU)
 
 
 
@@ -12,112 +12,174 @@ Main cpp
 /*                                                                            */
 /*    Module:       main.cpp                                                  */
 /*    Author:       VEX                                                       */
-/*    Created:      Wed Sep 25 2019                                           */
-/*    Description:  Moving Forward (mm)                                       */
+/*    Created:      Thu Sep 26 2019                                           */
+/*    Description:  V5 project                                                */
 /*                                                                            */
-/*    This Program drives the robot forward for 150 millimeters.              */
+/*   This program will have the robot move left when it senses higher         */
+/*   reflectivity than the threshold (Light maximum reflectivity +            */
+/*   Dark maximum reflectivity / 2) and will move to the right when it        */
+/*   senses less reflectivity than the threshold.                             */
 /*                                                                            */
+/*   IMPORTANT: In order for this program to work correctly, the Line         */
+/*   Tracker needs to be mounted facing down towards the ground, close        */
+/*   to the ground.                                                           */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 
 // ---- START VEXCODE CONFIGURED DEVICES ----
 // Robot Configuration:
 // [Name]               [Type]        [Port(s)]
-// Drivetrain           drivetrain    3, 7            
+// LineTrackerA         line          A               
+// LeftMotor            motor         3               
+// RightMotor           motor         7               
 // ---- END VEXCODE CONFIGURED DEVICES ----
 
 #include "vex.h"
 
 using namespace vex;
 
-// stops all tasks and stops the drivetrain
+
 void whenEmergencyStop() {
-  task::stopAll();
   Drivetrain.stop();
-  Brain.Screen.clearScreen();
-  Brain.Screen.setFont( fontType::mono40 );
-  Brain.Screen.printAt( 10, 50, "STODVAD");
+  task::stopAll();
 }
 
-int annadTask() {
-  while(true) {
-    // Initialize the Controller Events
+//C er vinstri
+//B er miðja
+//A er hægri
+
+
+float threshold;
+
+int stopTask() {
+  while(true)  {
     BumperH.pressed(whenEmergencyStop);
     Controller1.ButtonB.pressed(whenEmergencyStop);
   }
   return 0;
 }
 
+int skjarTask() {
+    threshold = 30;
+    while (true) {
+      //VINSTRI = A
+      //MIÐJA = B
+      //HÆGRI = C
+      vex::task::sleep(100);
+      int left = LineTrackerA.reflectivity();
+      int center = LineTrackerB.reflectivity();
+      int right = LineTrackerC.reflectivity();
+
+      
+      Brain.Screen.clearScreen();
+      Brain.Screen.setCursor(1,1);
+
+      //if (LineTrackerC.reflectivity() > threshold && LineTrackerA.reflectivity() < threshold && LineTrackerC.reflectivity() < threshold) {
+      if (center < threshold) {
+        Brain.Screen.print("I midju");
+      }
+      //ef hægri sér línu og miðja sér línu en ekki vinstri (er vinstra megin)
+      //if (LineTrackerA.reflectivity() > threshold && LineTrackerB.reflectivity() > threshold && LineTrackerC.reflectivity() < threshold) {
+      else if (left < threshold) {
+        Brain.Screen.print("Haegra megin");
+      }
+      //ef hægri sér ekki línu, miðja sér línu og vinstri sér línu (er hægra megin)
+      //else if (LineTrackerA.reflectivity() < threshold && LineTrackerB.reflectivity() > threshold && LineTrackerC.reflectivity() > threshold)
+      else if (right < threshold) {
+        Brain.Screen.print("Vinstra megin");
+      } else {
+        Brain.Screen.print("Tyndur");
+      }
+  }
+  return 0;
+}
 
 int mainTask() {
-  double value = 0;
-  Brain.Screen.setFont( fontType::mono40 );
-  this_thread::sleep_for( 750 );
-  Drivetrain.setDriveVelocity(50, velocityUnits::rpm);
-  //timer timi;
-  //float timi_lidinn = 0;
+  //Drivetrain.setDriveVelocity(50,percent);
+  threshold = 30;
+  // 0 er vinstri, 1 hægri
+  char sidastaBeygja;
 
-  //Vegalengd = tími(sek) * (RPM/60 * Ummál)
+  while (true) {
+    vex::task::sleep(100);
+    int left = LineTrackerA.reflectivity();
+    int center = LineTrackerB.reflectivity();
+    int right = LineTrackerC.reflectivity();
+
+    // áfram
+    //Brain.Screen.setCursor(1,1);
+    //Brain.Screen.clearLine();
+    if(center < threshold) {
+      //keyra beint
+      Drivetrain.drive(forward);
+      //Brain.Screen.clearScreen();
+      //Brain.Screen.print("AFRAM");
 
 
-  while(true) {
-    // gets the distance from the ultrasonic sensor
-    value = RangeFinderE.distance(distanceUnits::mm);
-    //Brain.Screen.printAt(10, 50, "Fjarlaegd: %6.1f mm", value);
-    //Brain.Screen.printAt(10, 50, "Birta: %6.1f", LightG.brightness());
-    //timi.reset();
-      if(LightG.brightness() > 45.0) {
-        if(value < 300.0 ) {
-          //ef nálægt vegg
-          Drivetrain.stop();
-          Drivetrain.turnFor(90, degrees);
-          //hækkar timi_lidinn um x tíma
-      } else {
-        //ef ekki nálægt vegg
-        //Brain.Screen.printAt( 10, 50, "Tími:", timi.value() );
-        Drivetrain.drive(forward);
-        //timi_lidinn += timi.value();
-      }
-    } else {
-      //ef myrkur
+    } else if(left < threshold) {
+      // beygja til hægri
       Drivetrain.stop();
-      Brain.Screen.clearScreen();
-      //Brain.Screen.print("Of dimmt");
-      //float vl;
-      //vl = (timi_lidinn * (10/60 * 320)) / 1000; //vegalengd reiknuð í metrum
-      //meðalhraði reiknaður (m/s)
-      //float medal = 0;
-      //medal = vl / timi_lidinn;
-      //Brain.Screen.print("Vegalengd: ",vl);
+      //RightMotor.spin(directionType::fwd, 20, velocityUnits::pct);
+      LeftMotor.spin(forward);
+      RightMotor.spin(reverse);
+      //Brain.Screen.clearScreen();
+      //Brain.Screen.print("vinstri");
+      // 0 er vinstri, 1 hægri
 
-      //Brain.Screen.printAt(10, 50, "Vegal: %6.1f", vl);
-      //Brain.Screen.setCursor(1, 1);
-      //Brain.Screen.print("Vegal:%2f",vl);
-      //Controller1.Screen.print("Timilidinn:",timi_lidinn);
-      //Controller1.Screen.print("Vegal:",vl);
-      //Brain.Screen.setCursor(3, 1);
-      //Brain.Screen.print("Meðalhraði:%2f",medal);
-      wait(25,msec);
+      sidastaBeygja = 'v';
     }
 
-    //this_thread::sleep_for( 50 );
+    // beygja til vinstri
+    else if(right < threshold) {
+      //turn right
+      Drivetrain.stop();
+      //LeftMotor.spin(directionType::fwd, 20, velocityUnits::pct);
+      RightMotor.spin(forward);
+      LeftMotor.spin(reverse);
+
+      //Brain.Screen.clearScreen();
+      //Brain.Screen.print("hægri");
+      // 0 er vinstri, 1 hægri
+      sidastaBeygja = 'h';
     }
-  
-return 0;
+
+    // if center sensor detects the line, go straight
+    
+    // if no sensor detects the line, do smth
+    else {
+      //Brain.Screen.print("Fer í fall");
+      Drivetrain.stop();
+      if (sidastaBeygja == 'v') {
+        LeftMotor.spin(forward);
+        RightMotor.spin(reverse);
+        //Brain.Screen.print("Hægri");
+      } else if (sidastaBeygja == 'h') {
+        RightMotor.spin(forward);
+        LeftMotor.spin(reverse);
+        //Brain.Screen.print("Vinstri");
+
+      }
+    }
+  }
+  return 0;
 }
+
 
 int main() {
   // Initializing Robot Configuration. DO NOT REMOVE!
   vexcodeInit();
-  vex::task t(mainTask);
-  vex::task t2(annadTask);
+  Drivetrain.setDriveVelocity(15, percent);
+  LeftMotor.setVelocity(10, percent);
+  RightMotor.setVelocity(10, percent);
+  vex::task t(mainTask); 
+  vex::task sk(skjarTask);
+  vex::task s(stopTask); 
 }
 
 ```
 ###
 Robo-Config
 ``` C++
-
 
 #include "vex.h"
 
@@ -129,35 +191,18 @@ using code = vision::code;
 brain  Brain;
 
 // VEXcode device constructors
-controller Controller1 = controller(primary);
 motor LeftMotor = motor(PORT3, ratio18_1, true);
 motor RightMotor = motor(PORT7, ratio18_1, false);
-motor ClawMotor = motor(PORT10, ratio18_1, false);
-motor ArmMotor = motor(PORT8, ratio18_1, false);
+
 drivetrain Drivetrain = drivetrain(LeftMotor, RightMotor, 319.19, 295, 40, mm, 1);
+
 bumper BumperH = bumper(Brain.ThreeWirePort.H);
+controller Controller1 = controller(primary);
 sonar RangeFinderE = sonar(Brain.ThreeWirePort.E);
-light LightG = light(Brain.ThreeWirePort.G);
-
+line LineTrackerA = line(Brain.ThreeWirePort.A);
+line LineTrackerB = line(Brain.ThreeWirePort.B);
+line LineTrackerC = line(Brain.ThreeWirePort.C);
 // VEXcode generated functions
-// define variable for remote controller enable/disable
-bool RemoteControlCodeEnabled = true;
-// define variables used for controlling motors based on controller inputs
-bool Controller1LeftShoulderControlMotorsStopped = true;
-bool Controller1RightShoulderControlMotorsStopped = true;
-
-// define a task that will handle monitoring inputs from Controller1
-int rc_auto_loop_function_Controller1() {
-  // process the controller input every 20 milliseconds
-  // update the motors based on the input values
-  while(true) {
-    if(RemoteControlCodeEnabled) {
-    }
-    // wait before repeating the process
-    wait(20, msec);
-  }
-  return 0;
-}
 
 
 
