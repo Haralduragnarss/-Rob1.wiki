@@ -1,7 +1,7 @@
 ### Í þessu verkefni voru liðirnir þrír.
 Í fyrsta liðinum var markmiðið að láta róbotinn keyra endalaust án þess að stoppa og klessa á. Við notuðum Ultrasonic RangeFinder til að skanna hvort að eitthvað hafi verið fyrir framan hann og svo LightSensor til að sjá hvort að nógu bjart var fyrir hann til að keyra.
 
-[Myndband](https://www.youtube.com/shorts/9cqdhZAcJlo)
+[Myndband](https://www.youtube.com/shorts/u4LvEP5DQkU)
 
 Liður tvö snérist um að nota VisionSensor til að finna hlut sem var ákveðinn litur.
 
